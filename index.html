@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilities Engineer Prompt Builder — Flex FM</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --navy: #0d1b2a; --navy-mid: #1a2e42; --navy-light: #243548;
+  --gold: #c9a84c; --gold-light: #e8c87a; --gold-pale: rgba(201,168,76,0.08);
+  --teal: #1a6e6e; --teal-light: #e0f2f2;
+  --bg: #f8f7f4; --bg-card: #ffffff; --bg-secondary: #f0ede8;
+  --text: #0d1b2a; --text-muted: #5a6e80; --text-hint: #96a8b6;
+  --border: rgba(13,27,42,0.1); --border-md: rgba(13,27,42,0.18);
+  --blue: #185FA5; --blue-light: #e6f1fb;
+  --green: #1a6e3a; --green-light: #e6f4ec;
+  --orange: #c45a1a; --orange-light: #fdf0e6;
+  --radius: 8px; --radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a25; --bg-card: #1a2e42; --bg-secondary: #152030;
+    --text: #eae6df; --text-muted: #8fa3b4; --text-hint: #5a7080;
+    --border: rgba(255,255,255,0.08); --border-md: rgba(255,255,255,0.14);
+    --blue-light: #0c2a44; --green-light: #0c2a1a; --orange-light: #2a1a0c;
+    --teal-light: #0c2a2a;
+  }
+}
+
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── HEADER ── */
+.header { background: var(--navy); padding: 1.5rem 2rem; border-bottom: 2px solid rgba(201,168,76,0.3); }
+.header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.header-logo { width: 44px; height: 44px; border-radius: 10px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.header-title { font-size: 17px; font-weight: 600; color: #f7f4ee; letter-spacing: -0.01em; }
+.header-sub { font-size: 12px; color: rgba(247,244,238,0.5); margin-top: 3px; }
+.header-badges { display: flex; gap: 8px; flex-wrap: wrap; align-self: center; }
+.header-badge { font-size: 11px; padding: 4px 10px; border-radius: 12px; background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); letter-spacing: 0.04em; }
+.header-badge.teal { background: rgba(26,110,110,0.2); color: #5ecece; border-color: rgba(26,110,110,0.4); }
+
+/* ── LAYOUT ── */
+.main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+/* ── INTRO BANNER ── */
+.intro-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.intro-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.intro-title { font-size: 15px; font-weight: 600; color: var(--gold-light); margin-bottom: 6px; }
+.intro-text { font-size: 12.5px; color: rgba(247,244,238,0.65); line-height: 1.7; }
+
+/* ── TABS ── */
+.tab-section { margin-bottom: 1.5rem; }
+.tab-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 10px; padding-left: 2px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  padding: 8px 16px; border-radius: 20px; font-size: 12.5px; cursor: pointer;
+  border: 1px solid var(--border-md); background: var(--bg-card); color: var(--text-muted);
+  transition: all 0.15s; white-space: nowrap; font-weight: 400;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab:hover:not(.active) { border-color: var(--gold); color: var(--text); }
+.tab.active { background: var(--navy); color: #e8c87a; border-color: var(--navy); font-weight: 500; }
+.tab-icon { font-size: 13px; }
+
+/* ── CARD ── */
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: 0 1px 6px rgba(13,27,42,0.06); margin-bottom: 1rem; }
+.card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.card-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.card-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+
+/* ── TASK EXPLANATION BOX ── */
+.task-explain {
+  background: var(--green-light);
+  border: 1px solid rgba(26,110,58,0.2);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 1.25rem;
+}
+.task-explain-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 5px; }
+.task-explain-text { font-size: 12.5px; color: var(--text); line-height: 1.65; }
+
+/* ── FRAMEWORK EXPLANATION BOX ── */
+.framework-box {
+  background: var(--orange-light);
+  border: 1px solid rgba(196,90,26,0.2);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 1.25rem;
+}
+.framework-box-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange); margin-bottom: 5px; }
+.framework-box-text { font-size: 12.5px; color: var(--text); line-height: 1.65; }
+
+/* ── INFO BAR ── */
+.info-bar { background: var(--blue-light); border-radius: var(--radius); border-left: 3px solid var(--blue); padding: 10px 14px; font-size: 12px; color: var(--blue); margin-bottom: 1.25rem; line-height: 1.65; }
+
+/* ── FORM ── */
+.section { margin-bottom: 1.1rem; }
+.label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.03em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.label-tip { font-size: 10.5px; font-weight: 400; color: var(--text-hint); text-transform: none; letter-spacing: 0; font-style: italic; }
+
+input[type=text], select, textarea {
+  width: 100%; font-family: var(--font-sans); font-size: 13.5px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border-md); border-radius: var(--radius);
+  padding: 9px 12px; transition: border-color 0.15s;
+}
+textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .row2, .row3 { grid-template-columns: 1fr; } }
+.form-divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+/* subsystem note */
+.subsystem-note { font-size: 11.5px; color: var(--text-hint); margin-top: 5px; font-style: italic; }
+
+/* ── CHIPS ── */
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 12px; border-radius: 14px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--border-md); background: var(--bg); color: var(--text-muted);
+  transition: all 0.12s; user-select: none;
+}
+.chip.selected { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+.chip:hover:not(.selected) { border-color: var(--gold); color: var(--text); }
+/* ── TOGGLE ROW ── */
+.toggle-row { display: flex; gap: 8px; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.toggle-btn {
+  flex: 1; padding: 10px 14px; border-radius: var(--radius);
+  border: 1px solid var(--border-md); background: var(--bg); color: var(--text-muted);
+  font-size: 12.5px; font-weight: 500; cursor: pointer; text-align: center; transition: all 0.15s; min-width: 120px;
+}
+.toggle-btn.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+.toggle-btn:hover:not(.active) { border-color: var(--gold); }
+
+/* ── FRAMEWORK CARDS ── */
+.framework-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .framework-cards { grid-template-columns: 1fr; } }
+.fw-card {
+  border: 2px solid var(--border-md); border-radius: var(--radius); padding: 14px;
+  cursor: pointer; transition: all 0.15s; background: var(--bg-card); position: relative;
+}
+.fw-card:hover { border-color: var(--gold); }
+.fw-card.active { border-color: var(--gold); background: var(--gold-pale); }
+.fw-card-icon { font-size: 20px; margin-bottom: 8px; }
+.fw-card-name { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.fw-card-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+.fw-card-badge { position: absolute; top: 10px; right: 10px; font-size: 10px; padding: 2px 7px; border-radius: 8px; background: var(--gold); color: #fff; font-weight: 600; display: none; }
+.fw-card.active .fw-card-badge { display: block; }
+
+/* ── USE CASES ── */
+.uc-section { margin-bottom: 1.5rem; }
+.uc-toggle {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  padding: 10px 14px; background: var(--bg-secondary); border-radius: var(--radius);
+  border: 1px solid var(--border); user-select: none; transition: border-color 0.15s;
+}
+.uc-toggle:hover { border-color: var(--gold); }
+.uc-toggle-left { display: flex; align-items: center; gap: 8px; }
+.uc-label { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.uc-sublabel { font-size: 11px; color: var(--text-hint); margin-left: 4px; }
+.uc-arrow { font-size: 11px; color: var(--text-hint); transition: transform 0.2s; }
+.uc-arrow.open { transform: rotate(180deg); }
+.uc-grid { display: none; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 10px; }
+.uc-grid.open { display: grid; }
+@media (max-width: 640px) { .uc-grid { grid-template-columns: 1fr; } }
+.uc-card {
+  background: var(--bg-card); border: 1px solid var(--border-md); border-radius: var(--radius);
+  padding: 12px 14px; cursor: pointer; transition: all 0.15s; position: relative; overflow: hidden;
+}
+.uc-card:hover { border-color: var(--gold); box-shadow: 0 2px 8px rgba(201,168,76,0.12); }
+.uc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0; transition: opacity 0.15s; }
+.uc-card:hover::before { opacity: 1; }
+.uc-card-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 5px; }
+.uc-card-title { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; line-height: 1.4; }
+.uc-card-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+.uc-card-cta { font-size: 11px; color: var(--gold); margin-top: 8px; font-weight: 600; }
+
+/* ── OUTPUT ── */
+.output-section { margin-top: 1.5rem; display: none; }
+.output-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.output-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.output-badge { font-size: 11px; padding: 3px 10px; border-radius: 10px; background: var(--bg-secondary); color: var(--text-hint); border: 1px solid var(--border); }
+.output-box {
+  background: var(--bg); border: 1px solid var(--border-md); border-radius: var(--radius-lg);
+  padding: 1.25rem; font-size: 12.5px; line-height: 1.85; color: var(--text);
+  white-space: pre-wrap; font-family: var(--font-mono); min-height: 120px;
+}
+
+/* ── BUTTONS ── */
+.btn-row { display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap; }
+.btn { padding: 10px 22px; border-radius: var(--radius); border: 1px solid var(--border-md); font-size: 13px; font-weight: 500; cursor: pointer; background: var(--bg-card); color: var(--text); transition: all 0.15s; }
+.btn:hover { border-color: var(--gold); }
+.btn-primary { background: var(--navy); color: #e8c87a; border-color: var(--navy); }
+.btn-primary:hover { background: var(--navy-mid); }
+.copy-confirm { font-size: 12px; color: #3B6D11; margin-top: 6px; display: none; }
+
+/* ── SECTION HEADER WITH NUMBER ── */
+.section-num-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,0.1); padding: 3px 8px; border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; }
+.section-num-title { font-size: 13px; font-weight: 600; color: var(--text); }
+
+.footer { text-align: center; padding: 1.5rem; font-size: 11px; color: var(--text-hint); border-top: 1px solid var(--border); margin-top: 2rem; }
+
+/* ── CHAR COUNTER ── */
+.char-counter { font-size: 10.5px; color: var(--text-hint); text-align: right; margin-top: 4px; transition: color 0.2s; }
+.char-counter.good { color: var(--green); }
+.char-counter.warn { color: var(--orange); }
+
+/* ── INLINE FIELD ERRORS ── */
+.field-error { font-size: 11px; color: #c0392b; margin-top: 4px; display: none; }
+.field-error.visible { display: block; }
+input.error, select.error, textarea.error { border-color: #c0392b !important; box-shadow: 0 0 0 3px rgba(192,57,43,0.1) !important; }
+
+/* ── TAB SCROLL (mobile) ── */
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .tabs::-webkit-scrollbar { height: 3px; }
+  .tabs::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+}
+
+/* ── PROMPT HISTORY ── */
+.history-section { margin-top: 1.5rem; }
+.history-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.history-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.history-clear { font-size: 11px; color: var(--text-hint); cursor: pointer; border: none; background: none; padding: 2px 6px; border-radius: 4px; }
+.history-clear:hover { color: var(--text); background: var(--bg-secondary); }
+.history-list { display: flex; flex-direction: column; gap: 6px; }
+.history-item {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+  transition: border-color 0.15s;
+}
+.history-item:hover { border-color: var(--gold); }
+.history-item-meta { flex: 1; min-width: 0; }
+.history-item-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
+.history-item-preview { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-item-time { font-size: 10.5px; color: var(--text-hint); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+.history-restore-btn { font-size: 11px; color: var(--text-hint); white-space: nowrap; flex-shrink: 0; align-self: center; }
+.history-empty { font-size: 12px; color: var(--text-hint); font-style: italic; }
+
+/* ── TOKEN / WORD COUNT ── */
+.prompt-meta { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.prompt-word-count { font-size: 11px; color: var(--text-hint); }
+.prompt-token-est { font-size: 11px; color: var(--text-hint); }
+.prompt-token-est.over { color: var(--orange); font-weight: 600; }
+
+/* ── OPEN IN CLAUDE BTN ── */
+.btn-claude { background: #7c5cfc; color: #fff; border-color: #7c5cfc; }
+.btn-claude:hover { background: #6a4de0; border-color: #6a4de0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">⚙️</div>
+      <div>
+        <div class="header-title">Facilities Engineer Prompt Builder</div>
+        <div class="header-sub">AI-assisted engineering prompts for building systems professionals</div>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="header-badge teal">Virtual Senior Engineer</div>
+      <div class="header-badge">Flex FM · Singapore</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="intro-banner">
+    <div class="intro-icon">🏗️</div>
+    <div>
+      <div class="intro-title">What this tool does</div>
+      <div class="intro-text">This builder helps Facilities Engineers craft precise AI prompts for complex technical tasks — fault diagnosis, maintenance planning, root cause analysis, energy optimisation, commissioning, contractor supervision, compliance review, and more. Select your building type, specify the M&amp;E system and subsystem involved, choose how you want to work with the AI (Q&amp;A, symptom diagnosis, or form-to-report), and generate a structured prompt you can paste directly into any AI tool.</div>
+    </div>
+  </div>
+
+  <!-- TASK TABS -->
+  <div class="tab-section">
+    <div class="tab-group-label">Engineering Task</div>
+    <div class="tabs" id="task-tabs">
+      <div class="tab active" onclick="switchTask('fault')"><span class="tab-icon">🔍</span>Fault Diagnosis</div>
+      <div class="tab" onclick="switchTask('pm')"><span class="tab-icon">🗓️</span>PM Planning</div>
+      <div class="tab" onclick="switchTask('rca')"><span class="tab-icon">🧩</span>Root Cause Analysis</div>
+      <div class="tab" onclick="switchTask('report')"><span class="tab-icon">📝</span>Technical Report</div>
+      <div class="tab" onclick="switchTask('energy')"><span class="tab-icon">⚡</span>Energy Optimisation</div>
+      <div class="tab" onclick="switchTask('commission')"><span class="tab-icon">🔧</span>Commissioning</div>
+      <div class="tab" onclick="switchTask('handover')"><span class="tab-icon">🤝</span>Handover / Takeover</div>
+      <div class="tab" onclick="switchTask('contractor')"><span class="tab-icon">👷</span>Contractor Supervision</div>
+      <div class="tab" onclick="switchTask('compliance')"><span class="tab-icon">📋</span>Compliance Review</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ FAULT DIAGNOSIS ═══════════════════════════════ -->
+  <div id="fault-panel">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Fault Diagnosis &amp; Troubleshooting</div>
+      <div class="task-explain-text">Use this when a building system or piece of equipment is not performing as expected and you need to systematically identify the cause. The AI acts as a Virtual Senior Engineer who can walk you through a structured diagnostic process, ask clarifying questions, or generate a full troubleshooting guide based on the symptoms you describe. Best used when you have observed symptoms but are unsure of the root cause, or when you want a second opinion on a suspected fault.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔍</div>
+        <div>
+          <div class="card-title">Fault Diagnosis &amp; Troubleshooting</div>
+          <div class="card-desc">Structured AI-guided troubleshooting for building M&amp;E systems — from symptom description to probable cause and recommended action</div>
+        </div>
+      </div>
+
+      <div class="uc-section">
+        <div class="uc-toggle" onclick="toggleUC('fault-uc')">
+          <div class="uc-toggle-left"><div class="uc-label">Sample Scenarios</div><span class="uc-sublabel">— click to auto-fill</span></div>
+          <span class="uc-arrow" id="fault-uc-arrow">▼</span>
+        </div>
+        <div class="uc-grid" id="fault-uc">
+          <div class="uc-card" onclick="fillFault('Commercial','ACMV','Chiller Plant','Chiller tripping on high pressure fault repeatedly — 3 times in past 48 hours. Reset each time but fault recurs within 4–6 hours of operation.','chiller is 8 years old, last PM was 3 months ago, condenser water temperature is currently 32°C, ambient temperature is 34°C, chiller model is Carrier 30XA-500','Symptom → AI Diagnoses & Recommends','Technical troubleshooting guide with probable causes ranked by likelihood, diagnostic steps, and recommended corrective actions','No action required yet — need to narrow down cause before calling OEM')">
+            <div class="uc-card-tag">ACMV · Chiller</div>
+            <div class="uc-card-title">Chiller Tripping on High Pressure — Recurring Fault</div>
+            <div class="uc-card-desc">Chiller tripping 3× in 48hrs — diagnose probable cause and recommend corrective actions before OEM call.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillFault('Commercial','Electrical','Main Distribution Board (MDB)','Main incomer MCB tripped at 14:20 causing total power failure. Reset was successful but engineering team wants to understand cause before returning to full operation.','building is 18 years old, MCB rated at 2000A, no recent high-load events identified, previous tripping history: 0 in last 3 years, thermal imaging done 6 months ago showed no hotspots','Structured Q&A (AI guides engineer step by step)','Step-by-step diagnostic checklist and root cause shortlist','Do not recommend full switchboard replacement — we need a targeted diagnosis first')">
+            <div class="uc-card-tag">Electrical · MDB</div>
+            <div class="uc-card-title">Main Incomer MCB Trip — Post-Event Diagnosis</div>
+            <div class="uc-card-desc">MCB tripped causing power outage — structured AI walkthrough to diagnose cause before restoring full load.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillFault('Hotel','Fire Fighting System','Fire Sprinkler System','Sprinkler pressure dropped from 7 bar to 4.5 bar overnight. No activation recorded. Jockey pump running continuously. Fire alarm not triggered.','jockey pump cycle count is abnormally high at 120 cycles in past 8 hours, system last tested 6 months ago, building has 350 sprinkler heads across 14 floors, no visible leaks found on walkthrough','Symptom → AI Diagnoses & Recommends','Prioritised fault list with inspection steps — format as an engineer action checklist','Do not recommend isolating the system — building is occupied')">
+            <div class="uc-card-tag">Fire Fighting · Sprinkler</div>
+            <div class="uc-card-title">Sprinkler Pressure Drop — Jockey Pump Running Continuously</div>
+            <div class="uc-card-desc">Overnight pressure loss from 7 to 4.5 bar with no activation — diagnose leak or valve fault while building occupied.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAMEWORK SELECTION -->
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Choose Your AI Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 What is a Questioning Framework?</div>
+        <div class="framework-box-text">A questioning framework defines <strong>how</strong> the AI will work with you to solve the problem. Choose the style that fits your situation best. If you already know the symptoms but want a full report, use "Form to Report". If you want to think through the problem step by step, use "Structured Q&amp;A". If you want the AI to make a diagnosis from what you've observed, use "Symptom → Diagnose".</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-fault-qa" onclick="setFW('fault','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI guides you through a series of targeted engineering questions to systematically narrow down the fault. Best when you're not sure what information matters most.</div>
+        </div>
+        <div class="fw-card" id="fw-fault-symptom" onclick="setFW('fault','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Symptom → AI Diagnoses</div>
+          <div class="fw-card-desc">You describe what you observed and the AI produces a ranked list of probable causes with diagnostic steps and recommended actions.</div>
+        </div>
+        <div class="fw-card" id="fw-fault-form" onclick="setFW('fault','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Report</div>
+          <div class="fw-card-desc">Fill in all the details below and the AI generates a complete technical fault diagnosis report ready for handover or escalation.</div>
+        </div>
+      </div>
+
+      <!-- BUILDING & SYSTEM -->
+      <div class="section-num-header" style="margin-top:1.25rem"><span class="section-num">Step 2</span><span class="section-num-title">Building &amp; System Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="fault-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System <span class="label-tip">— select main system first</span></div>
+          <select id="fault-system" class="sys-select" onchange="updateSubsystem('fault')" data-prefix="fault"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment <span class="label-tip">— be specific</span></div>
+          <select id="fault-subsystem">
+            <option value="">— Select System First —</option>
+          </select>
+          <div class="subsystem-note" id="fault-subsystem-note"></div>
+        </div>
+      </div>
+
+      <!-- FAULT DETAILS -->
+      <div class="section-num-header"><span class="section-num">Step 3</span><span class="section-num-title">Fault Description &amp; Context</span></div>
+      <div class="section">
+        <div class="label">Describe the fault / symptom <span class="label-tip">— what are you observing? Be specific about readings, alarms, behaviours</span></div>
+        <textarea id="fault-symptom" placeholder="e.g. Chiller tripping on high pressure fault 3 times in past 48 hours. Fault clears on reset but recurs within 4–6 hours. No changes to building load. Condenser water temperature normal at last check."></textarea>
+        <div class="field-error" id="fault-symptom-error"></div>
+        <div class="char-counter" id="fault-symptom-counter">0 chars</div>
+      </div>
+      <div class="section">
+        <div class="label">Known context &amp; background <span class="label-tip">— age, last PM, readings, history, recent works</span></div>
+        <textarea id="fault-context" placeholder="e.g. Equipment is 8 years old. Last PM completed 3 months ago. Ambient temp currently 34°C. No recent modifications. Refrigerant level last checked 6 months ago — within spec."></textarea>
+        <div class="char-counter" id="fault-context-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Urgency / Operational impact</div>
+          <select id="fault-urgency">
+            <option value="">— Select —</option>
+            <option>Critical — system down, immediate action needed</option>
+            <option>High — system degraded, affecting occupants</option>
+            <option>Medium — system running but fault detected</option>
+            <option>Low — minor, monitoring only</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="fault-format">
+            <option>Technical troubleshooting guide with ranked probable causes</option>
+            <option>Step-by-step diagnostic checklist</option>
+            <option>Engineer action checklist with priorities</option>
+            <option>Full fault diagnosis report (for handover / escalation)</option>
+            <option>Brief summary + top 3 likely causes</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Constraints / What NOT to do <span class="label-tip">— e.g. system must stay live, no OEM call yet, budget limit</span></div>
+        <input type="text" id="fault-exclude" placeholder="e.g. Do not recommend isolating system — building is occupied. OEM call pending budget approval.">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ PM PLANNING ═══════════════════════════════ -->
+  <div id="pm-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Preventive Maintenance Planning</div>
+      <div class="task-explain-text">Use this to build or review a Preventive Maintenance (PM) schedule for one or more M&amp;E systems. A good PM plan specifies what to inspect, at what frequency, by whom, and against what standard. The AI can generate a PM schedule from scratch, review an existing one for gaps, or produce a task list aligned to Singapore standards such as SS 530. This is especially useful when taking over a new site, preparing for an audit, or improving PM compliance rates.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🗓️</div>
+        <div>
+          <div class="card-title">Preventive Maintenance Planning</div>
+          <div class="card-desc">Generate, review, or improve PM schedules for building M&amp;E systems aligned to Singapore standards and FM best practice</div>
+        </div>
+      </div>
+
+      <div class="uc-section">
+        <div class="uc-toggle" onclick="toggleUC('pm-uc')">
+          <div class="uc-toggle-left"><div class="uc-label">Sample Scenarios</div><span class="uc-sublabel">— click to auto-fill</span></div>
+          <span class="uc-arrow" id="pm-uc-arrow">▼</span>
+        </div>
+        <div class="uc-grid" id="pm-uc">
+          <div class="uc-card" onclick="fillPM('Shopping Centre','ACMV','Chiller Plant','Generate a comprehensive PM schedule','Carrier 30XA-500 centrifugal chiller × 2, cooling towers × 4, AHUs × 24, FCUs × 180','Monthly, Quarterly, Annual','SS 530, Carrier OEM manual, BCA Green Mark 2021','FM Manager and ACMV specialist contractor','PM task list with frequency, responsible party, estimated duration, and checklist items per task','Do not include tasks that require OEM specialist — flag these separately')">
+            <div class="uc-card-tag">ACMV · Chiller</div>
+            <div class="uc-card-title">Full Chiller Plant PM Schedule — Shopping Centre</div>
+            <div class="uc-card-desc">Generate a complete ACMV PM schedule for a 2-chiller plant with cooling towers, AHUs and FCUs.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillPM('Commercial (Office)','Fire Fighting System','Fire Sprinkler System','Review existing PM schedule for compliance gaps','Fire sprinkler system covering 20 floors, 450 heads, 2 pump sets (duty + standby), wet pipe system','Weekly, Monthly, Quarterly, Annual, 5-yearly','SCDF FSS regulations, SS CP 52, FM200 system also present on Level 1 server room','Fire protection specialist contractor and in-house engineer','Gap analysis table: Task | Required Frequency | Current Schedule | Gap | Recommended Action','Do not include tasks under SCDF licensed contractor scope — flag these separately')">
+            <div class="uc-card-tag">Fire Fighting · Review</div>
+            <div class="uc-card-title">Sprinkler PM Compliance Gap vs SCDF Requirements</div>
+            <div class="uc-card-desc">Review existing fire sprinkler PM schedule against SCDF regulations and SS CP 52 — identify gaps.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillPM('Hotel','Lifts &amp; Escalators','Passenger Lifts','Generate a comprehensive PM schedule','12 passenger lifts (Schindler), 2 service lifts, 4 escalators — building age 15 years','Weekly, Monthly, Quarterly, Annual','BCA Lifts &amp; Escalators Act, Schindler OEM maintenance guidelines, MOM WSH','In-house engineer and Schindler service technician','PM task list with frequency, responsible party, regulatory reference, and pass/fail criteria','Lift contractor has their own schedule — cross-reference and flag any items they are missing')">
+            <div class="uc-card-tag">Lifts · Hotel</div>
+            <div class="uc-card-title">Hotel Lift &amp; Escalator PM Schedule — 15-Year-Old Building</div>
+            <div class="uc-card-desc">Generate PM schedule for 12 passenger lifts, 2 service lifts and 4 escalators cross-referenced against BCA Act.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 Which approach fits your situation?</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI asks about your site, systems, and constraints before generating the schedule. Best when you haven't yet gathered all the details.<br><br><strong>Symptom → Diagnose</strong> — Describe your current PM compliance issues (e.g. high reactive work rate, audit failures) and the AI diagnoses what's missing from your PM regime.<br><br><strong>Form → Full Report</strong> — Fill in the details below and receive a complete PM schedule or gap analysis document ready to use.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-pm-qa" onclick="setFW('pm','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI asks targeted questions about your site and systems to co-build a tailored PM schedule.</div>
+        </div>
+        <div class="fw-card" id="fw-pm-symptom" onclick="setFW('pm','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">PM Gap Diagnosis</div>
+          <div class="fw-card-desc">Describe your PM compliance issues and AI identifies what's missing and recommends improvements.</div>
+        </div>
+        <div class="fw-card" id="fw-pm-form" onclick="setFW('pm','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Schedule</div>
+          <div class="fw-card-desc">Provide all site details below and receive a complete PM schedule or review document.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Site &amp; System Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="pm-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System</div>
+          <select id="pm-system" class="sys-select" onchange="updateSubsystem('pm')" data-prefix="pm"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment</div>
+          <select id="pm-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">PM type needed</div>
+          <select id="pm-type">
+            <option>Generate a comprehensive PM schedule</option>
+            <option>Review existing PM schedule for compliance gaps</option>
+            <option>Build a PM task list for a new site takeover</option>
+            <option>Improve PM frequency based on equipment age</option>
+            <option>Create a PM calendar (annual planner)</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">PM frequencies to include <span class="label-tip">— select all that apply</span></div>
+          <div class="chip-group" style="margin-top:4px">
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">Daily</div>
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">Weekly</div>
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">Monthly</div>
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">Quarterly</div>
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">Annual</div>
+            <div class="chip multi" data-group="pm-freq" onclick="toggleMultiChip(this)">5-yearly</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Equipment details <span class="label-tip">— make, model, quantity, age if known</span></div>
+        <textarea id="pm-equip" placeholder="e.g. 2× Carrier 30XA-500 centrifugal chillers (age 8 yrs), 4× cooling towers, 24× AHUs, 180× FCUs across 20 floors"></textarea>
+        <div class="field-error" id="pm-equip-error"></div>
+        <div class="char-counter" id="pm-equip-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Compliance standards to align to</div>
+          <input type="text" id="pm-standards" placeholder="e.g. SS 530, SCDF FSS, BCA Lifts Act, NEA Legionella, ISO 41001">
+        </div>
+        <div class="section">
+          <div class="label">Who carries out PM (responsible party)</div>
+          <input type="text" id="pm-who" placeholder="e.g. In-house engineer + specialist contractor, OEM service agent">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="pm-format">
+            <option>PM task list with frequency, responsible party, and checklist items</option>
+            <option>Gap analysis table (Current vs Required)</option>
+            <option>Annual PM calendar (month-by-month)</option>
+            <option>PM schedule in table format</option>
+            <option>Executive PM compliance summary</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">What NOT to include</div>
+          <input type="text" id="pm-exclude" placeholder="e.g. Do not include OEM-only tasks, flag these separately">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ ROOT CAUSE ANALYSIS ═══════════════════════════════ -->
+  <div id="rca-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Root Cause Analysis (RCA)</div>
+      <div class="task-explain-text">Root Cause Analysis is used after an incident, equipment failure, or recurring fault to identify the underlying cause rather than just treating the symptom. A proper RCA prevents recurrence. This is particularly important for safety incidents, significant equipment failures, or compliance-related events. The AI can guide you through structured RCA methodologies such as the 5 Whys, Fishbone (Ishikawa) Diagram, or Fault Tree Analysis — and help you produce a formal RCA report with CAPA (Corrective and Preventive Actions).</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🧩</div>
+        <div>
+          <div class="card-title">Root Cause Analysis (RCA)</div>
+          <div class="card-desc">Structured analysis of equipment failures, safety incidents, or recurring faults — using 5 Whys, Fishbone, or Fault Tree methodology</div>
+        </div>
+      </div>
+
+      <div class="uc-section">
+        <div class="uc-toggle" onclick="toggleUC('rca-uc')">
+          <div class="uc-toggle-left"><div class="uc-label">Sample Scenarios</div><span class="uc-sublabel">— click to auto-fill</span></div>
+          <span class="uc-arrow" id="rca-uc-arrow">▼</span>
+        </div>
+        <div class="uc-grid" id="rca-uc">
+          <div class="uc-card" onclick="fillRCA('Manufacturing Hub','Electrical','Sub-Distribution Board (SDB)','Recurring MCB trip on SDB-03-A — 4th occurrence in 3 months. Each time, circuit is reset and operation resumes. No load changes reported.','5 Whys','Circuit breaker rated 63A, actual measured load 48A (within rating). Previous electrician noted slight discolouration at terminal during last inspection but no action taken. Electrical contractor has checked wiring — no loose connections found.','Formal RCA report with CAPA actions and preventive measures','Production floor manager and HSE officer','Do not recommend replacement without a clear diagnosis — management wants justification')">
+            <div class="uc-card-tag">Electrical · Recurring</div>
+            <div class="uc-card-title">Recurring MCB Trip — 4th Occurrence, Root Cause Unknown</div>
+            <div class="uc-card-desc">63A MCB tripping repeatedly despite load within rating — 5 Whys RCA to identify hidden cause.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillRCA('Hotel','Water Treatment / Cooling Tower','Cooling Tower','Legionella detected in cooling tower water sample during quarterly NEA test — count of 1,200 CFU/mL (limit is 1,000 CFU/mL).','Fishbone (Ishikawa) Diagram','Biocide dosing was maintained on schedule. Water conductivity was 1,800 µS/cm, slightly above target of 1,500. Last full drain-and-clean was 8 months ago (scheduled 6-monthly). NEA has been notified.','Formal RCA report with CAPA and preventive protocol update','General manager, HSE officer, and NEA officer','Report must be factual and non-speculative — it will be submitted to NEA')">
+            <div class="uc-card-tag">Cooling Tower · Legionella</div>
+            <div class="uc-card-title">Legionella Exceedance — NEA Reportable RCA</div>
+            <div class="uc-card-desc">Fishbone RCA for Legionella exceedance in hotel cooling tower — formal report for NEA submission.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillRCA('Commercial (Office)','ACMV','Air Handling Unit (AHU)','3 AHUs on Level 8 failed within the same month — belt snapped on all 3 units. Unusual because belts were replaced 6 months ago.','5 Whys','Belt specification: Gates PowerBand B78. All 3 AHUs same model and age (12 years). Belts were replaced by in-house team using the same batch of new belts sourced from a new supplier. Pulley alignment checked — within tolerance.','5 Whys structured analysis with CAPA and a recommendation on belt sourcing','FM Manager and procurement team','Must include a recommendation on whether to continue with the current supplier')">
+            <div class="uc-card-tag">ACMV · AHU Belt</div>
+            <div class="uc-card-title">3 AHU Belt Failures in 1 Month — Same Batch of Belts</div>
+            <div class="uc-card-desc">5 Whys RCA for premature belt failures — likely supplier quality issue, need procurement recommendation.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 RCA Methodology — which one to use?</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI interviews you using a structured RCA process, asking questions layer by layer to build toward the root cause. Best when you're mid-investigation and have some but not all information.<br><br><strong>Symptom → AI Diagnoses</strong> — Describe the failure event and all known facts, and the AI produces a root cause hypothesis with supporting evidence and next steps to confirm.<br><br><strong>Form → Full RCA Report</strong> — Fill in all known facts and choose your RCA method (5 Whys, Fishbone, Fault Tree). AI generates a complete formal RCA document with CAPA.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-rca-qa" onclick="setFW('rca','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI walks you through the investigation layer by layer using structured engineering questions.</div>
+        </div>
+        <div class="fw-card" id="fw-rca-symptom" onclick="setFW('rca','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Event → AI Hypothesises</div>
+          <div class="fw-card-desc">Describe the failure event and facts — AI produces a ranked root cause hypothesis and confirmation steps.</div>
+        </div>
+        <div class="fw-card" id="fw-rca-form" onclick="setFW('rca','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full RCA Report</div>
+          <div class="fw-card-desc">Fill in all known details and select your RCA method — AI generates a complete formal RCA report.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Incident &amp; System Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="rca-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System</div>
+          <select id="rca-system" class="sys-select" onchange="updateSubsystem('rca')" data-prefix="rca"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment</div>
+          <select id="rca-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Describe the failure event <span class="label-tip">— what happened, when, what was the impact</span></div>
+        <textarea id="rca-event" placeholder="e.g. Chiller tripped on high pressure at 14:35 on 5 April 2026. Building lost 60% cooling capacity for 3 hours. 2 floors were affected. Emergency measures activated."></textarea>
+        <div class="field-error" id="rca-event-error"></div>
+        <div class="char-counter" id="rca-event-counter">0 chars</div>
+      </div>
+      <div class="section">
+        <div class="label">Known facts &amp; investigation findings so far</div>
+        <textarea id="rca-facts" placeholder="e.g. Last PM was 3 months ago. Refrigerant level normal. Condenser water temp 34°C (above design of 32°C). Cooling tower basin level low — makeup valve stuck. No recent changes to system."></textarea>
+        <div class="char-counter" id="rca-facts-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">RCA Methodology</div>
+          <select id="rca-method">
+            <option>5 Whys</option>
+            <option>Fishbone (Ishikawa) Diagram</option>
+            <option>Fault Tree Analysis (FTA)</option>
+            <option>Timeline / Chronological Analysis</option>
+            <option>AI to recommend best method</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="rca-format">
+            <option>Formal RCA report with CAPA actions</option>
+            <option>5 Whys structured analysis table</option>
+            <option>Fishbone diagram (text representation)</option>
+            <option>Engineering investigation summary</option>
+            <option>CAPA action plan only</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Report audience</div>
+          <input type="text" id="rca-audience" placeholder="e.g. FM Manager, HSE officer, client board, NEA/MOM">
+        </div>
+        <div class="section">
+          <div class="label">Constraints</div>
+          <input type="text" id="rca-exclude" placeholder="e.g. Report will be submitted to regulator — factual only, no speculation">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ TECHNICAL REPORT ═══════════════════════════════ -->
+  <div id="report-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Technical Report Writing</div>
+      <div class="task-explain-text">Technical reports are the formal record of engineering work, assessments, inspections, and recommendations. A well-written technical report allows decision-makers to act with confidence and provides a defensible record for compliance purposes. Use this when you need to document an engineering assessment, produce a condition report on an asset, write a method statement for a complex job, or prepare a technical recommendation for capital expenditure approval. The AI acts as a technical writing partner who understands engineering language and report structure.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <div>
+          <div class="card-title">Technical Report Writing</div>
+          <div class="card-desc">Engineer-grade technical reports — asset condition reports, method statements, inspection reports, technical recommendations, engineering assessments</div>
+        </div>
+      </div>
+
+      <div class="uc-section">
+        <div class="uc-toggle" onclick="toggleUC('report-uc')">
+          <div class="uc-toggle-left"><div class="uc-label">Sample Scenarios</div><span class="uc-sublabel">— click to auto-fill</span></div>
+          <span class="uc-arrow" id="report-uc-arrow">▼</span>
+        </div>
+        <div class="uc-grid" id="report-uc">
+          <div class="uc-card" onclick="fillReport('Commercial (Office)','ACMV','Chiller Plant','Asset condition report','Chiller Plant Condition Assessment — Tower A, Level B2','Assess the condition of 2 Carrier centrifugal chillers (age 14 years) and recommend whether to continue maintaining, overhaul, or replace. Include estimated remaining useful life.','CEO and finance director','Structured engineering report with executive summary, condition findings by component, risk assessment, and recommendation with cost justification','Chiller age 14 years, last major overhaul 5 years ago. Vibration levels trending up over past 12 months. Refrigerant consumption increasing — 4kg top-up in last 6 months. COP declining from 5.8 to 4.9.','Do not recommend replacement without including cost comparison vs overhaul','Decision-maker can approve or reject the capital investment')">
+            <div class="uc-card-tag">ACMV · Asset Condition</div>
+            <div class="uc-card-title">Chiller Condition Report — Replace or Overhaul?</div>
+            <div class="uc-card-desc">14-year-old chiller assessment — condition findings, remaining life estimate, and cost-justified recommendation.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillReport('Warehouse','Electrical','Main Distribution Board (MDB)','Inspection report','MDB Thermographic Inspection Report — Warehouse Block C','Document the findings of a thermal imaging inspection of the main switchboard. 3 hotspots were identified. Classify each by severity and recommend corrective actions with urgency rating.','FM Manager and client','Engineering inspection report with findings table (Component | Temperature | Normal | Variance | Severity | Recommended Action | Urgency)','Hotspot 1: Busbar joint at 78°C (ambient 32°C, delta 46°C). Hotspot 2: Phase 2 incomer terminal 65°C (delta 33°C). Hotspot 3: MCB in panel SDB-02 at 54°C (delta 22°C). Inspection carried out by licensed thermographer.','All findings must have a recommended action — no open items')">
+            <div class="uc-card-tag">Electrical · Thermography</div>
+            <div class="uc-card-title">MDB Thermographic Inspection — 3 Hotspots Found</div>
+            <div class="uc-card-desc">Format thermal inspection findings into a structured report with severity classification and action recommendations.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+          <div class="uc-card" onclick="fillReport('Hotel','Plumbing &amp; Sanitary','Domestic Water System','Method statement','Hot and Cold Water Pipe Replacement — Levels 8 to 12','Prepare a method statement for replacing deteriorated galvanised iron pipes with CPVC on levels 8 to 12 of an occupied hotel. Works to be done floor by floor with 48-hour isolation per floor. Fire alarm integration required during works.','Main contractor and hotel operations team','Formal method statement with: scope, sequence of works, isolation procedure, reinstatement steps, safety controls, tools and materials list, responsible persons','Building is occupied — zero disruption to guests during isolation. Works to be carried out 10pm to 6am. Each floor has 24 rooms.','Do not recommend full floor evacuation — hotel operations has confirmed guests will remain')">
+            <div class="uc-card-tag">Plumbing · Method Statement</div>
+            <div class="uc-card-title">Pipe Replacement Method Statement — Occupied Hotel</div>
+            <div class="uc-card-desc">Method statement for CPVC pipe replacement across 5 floors of occupied hotel — night works, floor-by-floor isolation.</div>
+            <div class="uc-card-cta">Use this scenario →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 How do you want the AI to help you write?</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI interviews you to gather all the technical details needed before drafting the report. Best when you know the findings but haven't organised them yet.<br><br><strong>Symptom → AI Drafts</strong> — Describe the engineering situation in plain language and the AI structures it into a formal technical report.<br><br><strong>Form → Full Report</strong> — Fill in the structured form below with all findings and parameters. AI generates a complete, professional technical report.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-report-qa" onclick="setFW('report','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI interviews you for all technical details before drafting the report.</div>
+        </div>
+        <div class="fw-card" id="fw-report-symptom" onclick="setFW('report','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Situation → AI Drafts</div>
+          <div class="fw-card-desc">Describe the engineering situation — AI structures it into a formal technical report.</div>
+        </div>
+        <div class="fw-card" id="fw-report-form" onclick="setFW('report','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Report</div>
+          <div class="fw-card-desc">Fill in all findings and parameters — AI produces a complete professional technical report.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Report Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="report-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System</div>
+          <select id="report-system" class="sys-select" onchange="updateSubsystem('report')" data-prefix="report"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment</div>
+          <select id="report-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Report type</div>
+          <select id="report-type">
+            <option>Asset condition report</option>
+            <option>Inspection report</option>
+            <option>Technical assessment / recommendation</option>
+            <option>Method statement</option>
+            <option>Engineering investigation report</option>
+            <option>Commissioning report</option>
+            <option>Handover technical report</option>
+            <option>Compliance / regulatory submission</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Report title</div>
+          <input type="text" id="report-title" placeholder="e.g. Chiller Plant Condition Assessment — Tower A">
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">What this report must communicate</div>
+        <textarea id="report-purpose" placeholder="e.g. Assess condition of 2 chillers aged 14 years and recommend whether to continue maintaining, overhaul, or replace — with cost justification for board decision."></textarea>
+      </div>
+      <div class="section">
+        <div class="label">Key findings / data / technical details</div>
+        <textarea id="report-findings" placeholder="e.g. Chiller 1: vibration trending up (7.2 mm/s), refrigerant top-up 4kg in 6 months, COP dropped from 5.8 to 4.9. Chiller 2: performance stable but age 15 years. Replacement cost est. $2.4M, overhaul est. $380K."></textarea>
+        <div class="field-error" id="report-findings-error"></div>
+        <div class="char-counter" id="report-findings-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Report audience</div>
+          <input type="text" id="report-audience" placeholder="e.g. CEO, board, FM Manager, main contractor">
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="report-format">
+            <option>Structured engineering report with executive summary and sections</option>
+            <option>Findings table with recommendations</option>
+            <option>Method statement (formal document)</option>
+            <option>Technical briefing note (1 page)</option>
+            <option>Inspection report with pass/fail findings</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Constraints / What NOT to include</div>
+          <input type="text" id="report-exclude" placeholder="e.g. Do not recommend replacement without cost comparison vs overhaul">
+        </div>
+        <div class="section">
+          <div class="label">Success looks like...</div>
+          <input type="text" id="report-success" placeholder="e.g. Decision-maker can approve CAPEX based on this report alone">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ ENERGY OPTIMISATION ═══════════════════════════════ -->
+  <div id="energy-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Energy Optimisation</div>
+      <div class="task-explain-text">Energy costs are typically the largest operational expense in any building. This task helps engineers identify, quantify, and implement energy-saving opportunities across building systems. The AI can help you analyse consumption patterns, benchmark against standards like BCA Green Mark, identify specific measures to improve COP or reduce waste, and build a business case for energy capital investments. Particularly valuable for Singapore buildings targeting Green Mark certification or mandatory energy improvement submissions under NEA requirements.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div>
+          <div class="card-title">Energy Optimisation</div>
+          <div class="card-desc">Identify, quantify, and implement energy savings — consumption analysis, system tuning, Green Mark alignment, investment proposals</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 How to approach energy optimisation with AI</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI asks about your building, systems, and consumption data to build a tailored energy improvement plan. Best when you have data but haven't yet identified where to focus.<br><br><strong>Symptom → AI Diagnoses</strong> — Describe a specific energy problem (e.g. electricity bill spiked, chiller COP declining) and AI diagnoses the cause and recommends solutions.<br><br><strong>Form → Full Report</strong> — Provide your building and consumption details and receive a complete energy optimisation plan with prioritised measures and estimated savings.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-energy-qa" onclick="setFW('energy','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI asks about your building and energy profile to co-build a targeted improvement plan.</div>
+        </div>
+        <div class="fw-card" id="fw-energy-symptom" onclick="setFW('energy','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Problem → AI Diagnoses</div>
+          <div class="fw-card-desc">Describe an energy problem and AI identifies the cause and recommends targeted interventions.</div>
+        </div>
+        <div class="fw-card" id="fw-energy-form" onclick="setFW('energy','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Plan</div>
+          <div class="fw-card-desc">Provide building and consumption details — AI generates a complete energy optimisation plan.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Building &amp; System Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="energy-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Primary System (Energy Focus)</div>
+          <select id="energy-system" class="sys-select" onchange="updateSubsystem('energy')" data-prefix="energy"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem</div>
+          <select id="energy-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Describe the energy problem or optimisation goal</div>
+        <textarea id="energy-problem" placeholder="e.g. Chiller plant COP has dropped from 5.8 to 4.2 over the past year. Electricity consumption is up 18% year-on-year despite no increase in building occupancy. Need to identify cause and recommend measures to restore performance."></textarea>
+        <div class="field-error" id="energy-problem-error"></div>
+        <div class="char-counter" id="energy-problem-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Consumption data / benchmarks</div>
+          <textarea id="energy-data" style="min-height:60px" placeholder="e.g. Annual consumption: 2.4M kWh, GFA 45,000sqm, EUI 53 kWh/sqm/yr, BCA benchmark 150 kWh/sqm/yr, SP tariff $0.28/kWh"></textarea>
+          <div class="char-counter" id="energy-data-counter">0 chars</div>
+        </div>
+        <div class="section">
+          <div class="label">Standards / certification target</div>
+          <input type="text" id="energy-standards" placeholder="e.g. BCA Green Mark Gold, NEA Mandatory Energy Improvement, ISO 50001">
+          <div class="label" style="margin-top:10px">Output format</div>
+          <select id="energy-format">
+            <option>Energy optimisation plan with prioritised measures and estimated savings</option>
+            <option>Executive summary for management approval</option>
+            <option>System tuning recommendations (technical)</option>
+            <option>Green Mark compliance gap analysis</option>
+            <option>Investment proposal with ROI calculation</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Constraints</div>
+        <input type="text" id="energy-exclude" placeholder="e.g. No major CAPEX (>$100K) — focus on operational and low-cost measures only">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ COMMISSIONING ═══════════════════════════════ -->
+  <div id="commission-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Commissioning &amp; Testing</div>
+      <div class="task-explain-text">Commissioning verifies that building systems are installed, configured, and operating according to the design intent and specification. It is a critical quality gate before handover or after major works. This task helps engineers generate commissioning checklists, write pre-commissioning inspection protocols, produce functional test procedures, and document commissioning results. Proper commissioning documentation is also required for BCA inspections, SCDF approvals, and ISO compliance audits.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔧</div>
+        <div>
+          <div class="card-title">Commissioning &amp; Testing</div>
+          <div class="card-desc">Pre-commissioning inspections, functional test procedures, commissioning checklists, and test documentation for M&amp;E systems</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 Commissioning with AI — choosing your approach</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI asks about the system, design parameters, and test scope to help you build a comprehensive commissioning plan. Best at early planning stage.<br><br><strong>Symptom → AI Diagnoses</strong> — Describe a commissioning failure or system not meeting design intent, and AI diagnoses what's wrong and what re-testing is needed.<br><br><strong>Form → Full Checklist / Report</strong> — Provide the system details and design parameters, and AI generates a complete commissioning checklist or test report template.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-commission-qa" onclick="setFW('commission','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI asks about your system and design spec to build a comprehensive commissioning plan.</div>
+        </div>
+        <div class="fw-card" id="fw-commission-symptom" onclick="setFW('commission','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Failure → AI Diagnoses</div>
+          <div class="fw-card-desc">System not meeting design intent — AI diagnoses what's wrong and recommends re-testing steps.</div>
+        </div>
+        <div class="fw-card" id="fw-commission-form" onclick="setFW('commission','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Checklist</div>
+          <div class="fw-card-desc">Provide system details and design parameters — AI generates commissioning checklist and test template.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">System &amp; Commission Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="commission-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System</div>
+          <select id="commission-system" class="sys-select" onchange="updateSubsystem('commission')" data-prefix="commission"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment</div>
+          <select id="commission-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Commissioning task type</div>
+          <select id="commission-type">
+            <option>Pre-commissioning inspection checklist</option>
+            <option>Functional test procedure</option>
+            <option>Performance test / verification</option>
+            <option>Integrated system test (IST)</option>
+            <option>Commissioning failure diagnosis</option>
+            <option>Seasonal / post-modification re-commissioning</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Design parameters / acceptance criteria</div>
+          <input type="text" id="commission-spec" placeholder="e.g. Supply air temp 13°C ±1°C, chilled water flow 850 L/min, room temp 23°C ±1°C, RH 55% ±5%">
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">What needs to be commissioned / what went wrong</div>
+        <textarea id="commission-scope" placeholder="e.g. New chiller plant (2 × 500RT) installed and ready for commissioning. Need pre-commissioning checklist, functional test sequence, and performance verification procedure to confirm system meets design intent before handover."></textarea>
+        <div class="field-error" id="commission-scope-error"></div>
+        <div class="char-counter" id="commission-scope-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Compliance / approval required</div>
+          <input type="text" id="commission-compliance" placeholder="e.g. BCA TOP inspection, SCDF FSC, PE endorsement required">
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="commission-format">
+            <option>Commissioning checklist (pre-commissioning + functional test)</option>
+            <option>Functional test procedure document</option>
+            <option>Performance test record template</option>
+            <option>Commissioning report (post-test)</option>
+            <option>Defect and snagging list</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ HANDOVER / TAKEOVER ═══════════════════════════════ -->
+  <div id="handover-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Engineering Handover / Takeover</div>
+      <div class="task-explain-text">An engineering handover or takeover involves the systematic transfer of technical knowledge, documentation, and operational responsibility for building systems. Poor handovers are one of the leading causes of maintenance failures and regulatory non-compliance. This task helps engineers prepare or receive technical handovers — verifying asset registers, collecting O&amp;M manuals, reviewing as-built drawings, checking outstanding defects, and ensuring all systems are operating correctly before taking on full responsibility.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🤝</div>
+        <div>
+          <div class="card-title">Engineering Handover / Takeover</div>
+          <div class="card-desc">Technical system handover protocols, asset register verification, O&amp;M documentation review, engineer-to-engineer knowledge transfer</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 How the AI helps with handover</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI walks you through the key questions to ask during a takeover — identifying documentation gaps, outstanding issues, and system risks before you sign off.<br><br><strong>Symptom → AI Diagnoses</strong> — Describe what you found during your initial site survey and AI helps you assess the significance of gaps and prioritise your remediation plan.<br><br><strong>Form → Full Protocol</strong> — Fill in the site and system details and AI generates a comprehensive engineering handover checklist and protocol document.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-handover-qa" onclick="setFW('handover','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI walks you through key questions to identify gaps and risks during a takeover inspection.</div>
+        </div>
+        <div class="fw-card" id="fw-handover-symptom" onclick="setFW('handover','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Gaps Found → AI Advises</div>
+          <div class="fw-card-desc">Describe what you found on site — AI assesses the significance and helps you prioritise remediation.</div>
+        </div>
+        <div class="fw-card" id="fw-handover-form" onclick="setFW('handover','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Protocol</div>
+          <div class="fw-card-desc">Provide site and system details — AI generates a comprehensive engineering handover checklist.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Site &amp; Handover Details</span></div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="handover-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Handover type</div>
+          <select id="handover-type">
+            <option>FM contract takeover (incoming engineer)</option>
+            <option>FM contract handover (outgoing engineer)</option>
+            <option>New building system takeover (post-construction)</option>
+            <option>Engineer-to-engineer knowledge transfer</option>
+            <option>Post-major-works reinstatement check</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Systems involved <span class="label-tip">— select all that apply</span></div>
+        <div class="chip-group">
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">ACMV</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Electrical</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Fire Fighting</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Fire Alarm</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Plumbing</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Lifts</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">BAS/BMS</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Security</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">Generator</div>
+          <div class="chip multi" data-group="handover-sys" onclick="toggleMultiChip(this)">All Systems</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">What you found / key concerns</div>
+        <textarea id="handover-findings" placeholder="e.g. Asset register incomplete — 23% of assets have no service history. 4 AHUs have no O&M manuals. Fire damper inspection certificates for Level 3–5 missing. 2 outstanding SCDF compliance items from previous occupier."></textarea>
+        <div class="field-error" id="handover-findings-error"></div>
+        <div class="char-counter" id="handover-findings-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Compliance / regulatory items to check</div>
+          <input type="text" id="handover-compliance" placeholder="e.g. BCA, SCDF FSC, NEA Legionella, MOM WSH, SS 530">
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="handover-format">
+            <option>Engineering handover checklist (by system)</option>
+            <option>Gap analysis and remediation plan</option>
+            <option>Technical handover report</option>
+            <option>Outstanding items action list with owners</option>
+            <option>Engineer briefing notes for new team</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Constraints</div>
+        <input type="text" id="handover-exclude" placeholder="e.g. Do not sign off on systems with outstanding safety defects — flag all for immediate escalation">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CONTRACTOR SUPERVISION ═══════════════════════════════ -->
+  <div id="contractor-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Contractor Supervision</div>
+      <div class="task-explain-text">Effective contractor supervision is one of the most important responsibilities of a Facilities Engineer. Poor contractor supervision leads to substandard work, safety incidents, cost overruns, and compliance failures. This task helps engineers prepare contractor briefings, create work permit documentation, write method statement review checklists, track contractor performance, and produce formal notices or non-conformance reports when standards are not met. The AI helps you prepare everything you need before, during, and after a contractor's work.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">👷</div>
+        <div>
+          <div class="card-title">Contractor Supervision</div>
+          <div class="card-desc">Contractor briefings, work permits, method statement reviews, performance monitoring, non-conformance reports, and corrective notices</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 How the AI supports contractor supervision</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI asks about the works, the contractor, and your site to help you prepare a comprehensive pre-works briefing and supervision plan.<br><br><strong>Symptom → AI Advises</strong> — Describe a contractor issue (poor workmanship, safety violation, schedule slippage) and AI advises on the appropriate response, escalation steps, and documentation.<br><br><strong>Form → Full Document</strong> — Fill in the details and AI generates a contractor briefing pack, work permit, NCR, or performance notice ready for use.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-contractor-qa" onclick="setFW('contractor','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI helps you prepare a comprehensive contractor briefing and supervision plan through guided questions.</div>
+        </div>
+        <div class="fw-card" id="fw-contractor-symptom" onclick="setFW('contractor','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Issue → AI Advises</div>
+          <div class="fw-card-desc">Describe a contractor problem — AI recommends response, escalation steps, and documentation.</div>
+        </div>
+        <div class="fw-card" id="fw-contractor-form" onclick="setFW('contractor','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Full Document</div>
+          <div class="fw-card-desc">Fill in works details — AI generates briefing pack, work permit, NCR, or performance notice.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Works &amp; Contractor Details</span></div>
+      <div class="row3">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="contractor-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">System / Works type</div>
+          <select id="contractor-system" class="sys-select" onchange="updateSubsystem('contractor')" data-prefix="contractor"><option value="">— Select System —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">Subsystem / Equipment</div>
+          <select id="contractor-subsystem"><option value="">— Select System First —</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Document / output needed</div>
+          <select id="contractor-type">
+            <option>Pre-works contractor briefing document</option>
+            <option>Work permit (Permit to Work)</option>
+            <option>Method statement review checklist</option>
+            <option>Contractor performance evaluation</option>
+            <option>Non-conformance report (NCR)</option>
+            <option>Corrective action notice</option>
+            <option>Safety observation report</option>
+            <option>Post-works inspection checklist</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Contractor name / company (optional)</div>
+          <input type="text" id="contractor-name" placeholder="e.g. ABC Cooling Services Pte Ltd">
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Describe the works or the issue</div>
+        <textarea id="contractor-desc" placeholder="e.g. Contractor carrying out chiller overhaul works on Chiller 1. Works include compressor inspection, oil change, refrigerant top-up, leak test, and functional test. Works to be carried out over 3 days while Chiller 2 remains in operation.&#10;&#10;OR: Contractor found to have bypassed safety interlock during maintenance — second occurrence in 3 months. Need to issue formal corrective action notice."></textarea>
+        <div class="field-error" id="contractor-desc-error"></div>
+        <div class="char-counter" id="contractor-desc-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Safety / risk level</div>
+          <select id="contractor-risk">
+            <option>High risk — confined space / hot work / live electrical / height work</option>
+            <option>Medium risk — isolation required, partial system shutdown</option>
+            <option>Low risk — routine maintenance, no isolation needed</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="contractor-format">
+            <option>Formal briefing document</option>
+            <option>Structured checklist</option>
+            <option>Formal notice / letter to contractor</option>
+            <option>Performance scoring table</option>
+            <option>Permit to Work template</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Constraints / Special conditions</div>
+        <input type="text" id="contractor-exclude" placeholder="e.g. Building is occupied — zero noise between 8pm and 8am. Hot work permit required from client. MOM WSH Act applies.">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ COMPLIANCE REVIEW ═══════════════════════════════ -->
+  <div id="compliance-panel" style="display:none">
+    <div class="task-explain">
+      <div class="task-explain-title">📌 About This Task — Compliance &amp; Regulatory Review</div>
+      <div class="task-explain-text">Facilities Engineers in Singapore are responsible for ensuring building systems meet a wide range of statutory and regulatory requirements — from BCA building regulations and SCDF fire safety requirements to NEA environmental standards and MOM workplace safety obligations. This task helps engineers conduct compliance gap analyses, prepare for audits and inspections, interpret regulatory requirements in the context of their specific building systems, and produce the documentation required by regulatory bodies.</div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📋</div>
+        <div>
+          <div class="card-title">Compliance &amp; Regulatory Review</div>
+          <div class="card-desc">Gap analysis against Singapore regulations — BCA, SCDF, NEA, MOM WSH, SS standards — and preparation of compliance documentation</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 1</span><span class="section-num-title">Questioning Framework</span></div>
+      <div class="framework-box">
+        <div class="framework-box-title">💡 How to use AI for compliance work</div>
+        <div class="framework-box-text"><strong>Structured Q&amp;A</strong> — AI asks about your building type, systems, and applicable regulations to build a comprehensive compliance review checklist for your situation.<br><br><strong>Symptom → AI Diagnoses</strong> — Describe a specific compliance concern (e.g. upcoming BCA inspection, NEA finding, audit failure) and AI identifies the gaps and recommends how to address them.<br><br><strong>Form → Full Gap Analysis</strong> — Fill in your building and system details and receive a complete compliance gap analysis table with action recommendations.</div>
+      </div>
+      <div class="framework-cards">
+        <div class="fw-card active" id="fw-compliance-qa" onclick="setFW('compliance','qa')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">💬</div>
+          <div class="fw-card-name">Structured Q&amp;A</div>
+          <div class="fw-card-desc">AI asks about your building and regulations to build a targeted compliance review checklist.</div>
+        </div>
+        <div class="fw-card" id="fw-compliance-symptom" onclick="setFW('compliance','symptom')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">🩺</div>
+          <div class="fw-card-name">Concern → AI Advises</div>
+          <div class="fw-card-desc">Describe a compliance concern or finding — AI identifies gaps and recommends corrective action.</div>
+        </div>
+        <div class="fw-card" id="fw-compliance-form" onclick="setFW('compliance','form')">
+          <div class="fw-card-badge">Selected</div>
+          <div class="fw-card-icon">📋</div>
+          <div class="fw-card-name">Form → Gap Analysis</div>
+          <div class="fw-card-desc">Provide building and system details — AI generates a full compliance gap analysis with actions.</div>
+        </div>
+      </div>
+
+      <div class="section-num-header"><span class="section-num">Step 2</span><span class="section-num-title">Building &amp; Compliance Details</span></div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Building Type</div>
+          <select id="compliance-bldg" class="bldg-select"><option value="">— Select —</option></select>
+        </div>
+        <div class="section">
+          <div class="label">M&amp;E System</div>
+          <select id="compliance-system" class="sys-select" onchange="updateSubsystem('compliance')" data-prefix="compliance"><option value="">— Select System —</option></select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Compliance standards / regulations to review against <span class="label-tip">— select all relevant</span></div>
+        <div class="chip-group">
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">SS 530</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">BCA (Building Control)</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">SCDF FSS / FSC</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">NEA Legionella</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">NEA Energy Efficiency</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">MOM WSH Act</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">BCA Green Mark</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">BCA Lifts &amp; Escalators Act</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">ISO 41001</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">SS 553 (ACMV)</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">SS CP 52 (Fire)</div>
+          <div class="chip multi" data-group="compliance-regs" onclick="toggleMultiChip(this)">EMA (Electrical)</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Compliance concern or review scope</div>
+        <textarea id="compliance-concern" placeholder="e.g. Preparing for a BCA inspection in 6 weeks. Need to identify all compliance gaps across ACMV and fire systems before the inspector visits. Last inspection had 3 minor findings — all have been closed but want to verify nothing else is outstanding."></textarea>
+        <div class="field-error" id="compliance-concern-error"></div>
+        <div class="char-counter" id="compliance-concern-counter">0 chars</div>
+      </div>
+      <div class="row2">
+        <div class="section">
+          <div class="label">Urgency / trigger</div>
+          <select id="compliance-urgency">
+            <option>Routine audit preparation</option>
+            <option>Upcoming regulatory inspection (BCA/SCDF/NEA/MOM)</option>
+            <option>Post-incident compliance check</option>
+            <option>New building / system takeover</option>
+            <option>Responding to a regulatory finding or notice</option>
+            <option>Green Mark / certification application</option>
+          </select>
+        </div>
+        <div class="section">
+          <div class="label">Output format</div>
+          <select id="compliance-format">
+            <option>Compliance gap analysis table (Requirement | Status | Gap | Action)</option>
+            <option>Compliance checklist by regulation</option>
+            <option>Audit preparation report</option>
+            <option>Regulatory response letter</option>
+            <option>Compliance improvement action plan</option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <div class="label">Constraints</div>
+        <input type="text" id="compliance-exclude" placeholder="e.g. Do not list items already confirmed closed — focus only on open or unverified items">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ GENERATE BUTTON ═══════════════════════════════ -->
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="generate()">⚙️ &nbsp;Generate Engineering Prompt</button>
+    <button class="btn" onclick="clearAll()">Clear All</button>
+  </div>
+
+  <div class="output-section" id="output-section">
+    <div class="output-header">
+      <div class="output-label">Generated Prompt</div>
+      <div class="output-badge" id="output-badge">Ready to paste into AI</div>
+    </div>
+    <div class="output-box" id="output-text"></div>
+    <div class="prompt-meta">
+      <span class="prompt-word-count" id="prompt-word-count"></span>
+      <span class="prompt-token-est" id="prompt-token-est"></span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="openInClaude()">✦ Open in Claude</button>
+      <button class="btn" onclick="copyPrompt()">Copy to Clipboard</button>
+    </div>
+    <div class="copy-confirm" id="copy-msg">✓ Copied to clipboard</div>
+  </div>
+
+  <div class="history-section" id="history-section" style="display:none">
+    <div class="history-header">
+      <div class="history-label">Recent Prompts</div>
+      <button class="history-clear" onclick="clearHistory()">Clear history</button>
+    </div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+</div>
+
+<div class="footer">Facilities Engineer Prompt Builder · Flex FM · Singapore · 2026</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   BUILDING TYPES & SYSTEM LISTS (single source of truth)
+═══════════════════════════════════════════════════ */
+const BUILDING_TYPES = [
+  'Commercial (Office)','Hotel','Warehouse','Manufacturing Hub',
+  'Residential Building','Shopping Centre','Data Centre','Hospital / Healthcare',
+  'Educational Institution','Mixed-Use Development'
+];
+
+// Per-panel system lists (some panels have extra items)
+const SYSTEMS_BASE = [
+  'ACMV','Electrical','Fire Fighting System','Fire Alarm System',
+  'Plumbing & Sanitary','Lifts & Escalators',
+  'Building Automation System (BAS/BMS)','Security & Access Control',
+  'CCTV & Surveillance','Mechanical Ventilation','Gas System',
+  'Solar PV System','Water Treatment / Cooling Tower',
+  'Diesel Generator (Standby Power)','UPS & Critical Power'
+];
+const SYSTEMS_RCA = [...SYSTEMS_BASE]; // same
+const SYSTEMS_CONTRACTOR = [
+  'ACMV','Electrical','Fire Fighting System','Fire Alarm System',
+  'Plumbing & Sanitary','Lifts & Escalators','Civil / Structural works',
+  'Building Automation System (BAS/BMS)','Diesel Generator (Standby Power)',
+  'Solar PV System','General maintenance works'
+];
+const SYSTEMS_COMPLIANCE = [...SYSTEMS_BASE, 'All systems (whole-building audit)'];
+const PANEL_SYSTEMS = {
+  fault: SYSTEMS_BASE, pm: SYSTEMS_BASE, rca: SYSTEMS_BASE,
+  report: SYSTEMS_BASE, energy: SYSTEMS_BASE, commission: SYSTEMS_BASE,
+  handover: SYSTEMS_BASE, contractor: SYSTEMS_CONTRACTOR, compliance: SYSTEMS_COMPLIANCE
+};
+
+/* ═══════════════════════════════════════════════════
+   SUBSYSTEM DATA
+═══════════════════════════════════════════════════ */
+const SUBSYSTEMS = {
+  'ACMV': [
+    'Chiller Plant','Cooling Tower','Air Handling Unit (AHU)','Fan Coil Unit (FCU)',
+    'Variable Refrigerant Flow (VRF/VRV) System','Split Unit / Package Unit',
+    'Chilled Water Pump (CHWP)','Condenser Water Pump (CWP)',
+    'Expansion Vessel / Pressurisation Unit','Cooling Coil / Evaporator',
+    'Condenser / Heat Exchanger','Variable Air Volume (VAV) System',
+    'Humidifier / Dehumidifier','Thermal Energy Storage (TES) Tank',
+    'Building Automation System Interface (ACMV Controls)'
+  ],
+  'Electrical': [
+    'Main Distribution Board (MDB)','Sub-Distribution Board (SDB)',
+    'High Voltage (HV) Switchgear','Low Voltage (LV) Switchboard',
+    'Transformer','Power Factor Correction Capacitor Bank',
+    'Main Cables / Busduct','Earthing & Lightning Protection System',
+    'Emergency Lighting System','Power Outlets & Small Power Circuits',
+    'Metering & Sub-metering System','Automatic Transfer Switch (ATS)',
+    'Variable Speed Drive (VSD / VFD)','Motor Control Centre (MCC)',
+    'Surge Protection Device (SPD)'
+  ],
+  'Fire Fighting System': [
+    'Fire Sprinkler System (Wet Pipe)','Fire Sprinkler System (Dry Pipe)',
+    'Fire Hydrant & Hose Reel System','Fire Pump Set (Duty + Jockey + Standby)',
+    'Fire Water Tank & Suction Tank','FM200 / Inert Gas Suppression System',
+    'Water Mist System','Foam System',
+    'Deluge System','Pre-Action Sprinkler System',
+    'Kitchen Hood Suppression System','Fire Dampers',
+    'Smoke Control System / Pressurisation'
+  ],
+  'Fire Alarm System': [
+    'Fire Alarm Control Panel (FACP)','Addressable Smoke Detectors',
+    'Heat Detectors','Manual Call Points (MCP)',
+    'Beam Detectors','Aspirating Smoke Detection (ASD / VESDA)',
+    'Flame Detectors','Gas Detectors',
+    'Alarm Notification Devices (Bells / Strobes)','Voice Evacuation System (VES)',
+    'Repeater Panel','Fire Door / Shutter Interface',
+    'Firefighter Telephone System'
+  ],
+  'Plumbing & Sanitary': [
+    'Domestic Water System (Cold Water)','Domestic Hot Water System',
+    'Water Storage Tank (Roof / Ground)','Booster Pump System',
+    'Water Softener / Filtration System','Grease Trap',
+    'Sewage Pumping System','Sump Pump',
+    'Sanitary Piping & Drainage','Rainwater Harvesting System',
+    'Backflow Prevention / RPZ Valve','Thermostatic Mixing Valve (TMV)',
+    'Irrigation System'
+  ],
+  'Lifts & Escalators': [
+    'Passenger Lifts','Service / Goods Lifts',
+    'Car Park Lifts','Escalators',
+    'Moving Walkways','Dumbwaiters',
+    'Lift Control Panel / Logic Controller','Lift Machine Room Equipment',
+    'Lift Pit Equipment','Rope / Belt Drive System',
+    'Lift Safety Devices (Governor, Buffers, Safeties)'
+  ],
+  'Building Automation System (BAS/BMS)': [
+    'BMS/BAS Controller (DDC / PLC)','ACMV Monitoring & Control Points',
+    'Electrical Monitoring Points','Energy Metering Integration',
+    'Fault Alarm Management','Occupancy & Scheduling System',
+    'Lighting Control Integration','Access Control Integration',
+    'BMS Software / SCADA Interface','Field Devices (Sensors, Actuators, Valves)'
+  ],
+  'Security & Access Control': [
+    'Access Control System (Card / Biometric)','Boom Gate / Vehicle Barrier',
+    'Turnstile / Speed Gate','Visitor Management System',
+    'Intrusion Detection System (IDS)','Guard Tour System',
+    'Intercom / Video Door Phone','Perimeter Security System'
+  ],
+  'CCTV & Surveillance': [
+    'IP CCTV Cameras','Analogue CCTV System',
+    'Network Video Recorder (NVR)','Digital Video Recorder (DVR)',
+    'Video Analytics System','CCTV Control Room Equipment',
+    'PTZ Camera System'
+  ],
+  'Mechanical Ventilation': [
+    'Car Park Ventilation System','Kitchen Exhaust System',
+    'Toilet Exhaust System','Smoke Ventilation System',
+    'Fresh Air / Make-Up Air Unit','Pressurisation Fan (Staircase / Lift Lobby)',
+    'Industrial Exhaust / Fume Hood','Energy Recovery Ventilator (ERV/HRV)'
+  ],
+  'Water Treatment / Cooling Tower': [
+    'Cooling Tower (Open Circuit)','Dry Cooler / Closed Circuit Cooler',
+    'Water Treatment Dosing System (Biocide / Scale Inhibitor)',
+    'Water Conductivity & pH Monitoring','Legionella Risk Management Programme',
+    'Blowdown Control System','Basin / Sump Cleaning',
+    'Drift Eliminator','Fill Media'
+  ],
+  'Diesel Generator (Standby Power)': [
+    'Diesel Generator Set (Prime / Standby)','Automatic Transfer Switch (ATS)',
+    'Day Tank / Bulk Fuel Tank','Exhaust System & Silencer',
+    'Cooling System (Radiator / Remote Cooler)','Generator Control Panel',
+    'Battery Charger / Starting Battery','Load Bank Testing'
+  ],
+  'UPS & Critical Power': [
+    'Uninterruptible Power Supply (UPS)','UPS Bypass Panel',
+    'Battery Cabinet & Cells','Static Transfer Switch (STS)',
+    'Power Distribution Unit (PDU)','Critical Power Monitoring System'
+  ],
+  'Solar PV System': [
+    'PV Panels / Modules','Inverter (String / Central)',
+    'Monitoring System & Data Logger','PV Mounting Structure',
+    'DC Combiner Box','AC Distribution Board (Solar)',
+    'Net Metering / Grid Connection Equipment','Battery Storage (BESS)'
+  ],
+  'Gas System': [
+    'Town Gas / Piped Gas System','LPG System',
+    'Gas Meter & Isolation Valve','Gas Leak Detection System',
+    'Gas Pressure Regulator','Gas Boiler / Water Heater',
+    'Gas Cooking Equipment (Commercial Kitchen)'
+  ],
+  'PA & Emergency Communication': [
+    'Public Address (PA) System','Voice Evacuation System (VES)',
+    'Emergency Communication System','Nurse Call System',
+    'Paging System'
+  ],
+  'Hydraulics & Pressurisation': [
+    'Expansion Vessel','Pressurisation Unit (Sealed System)',
+    'Pressure Relief Valve','Break Tank & Booster Set'
+  ],
+  'Lighting': [
+    'General Lighting (LED / Fluorescent)','Emergency Lighting',
+    'External / Façade Lighting','Car Park Lighting',
+    'Lighting Control System (DALI / 0-10V)','Occupancy Sensor'
+  ],
+  'Civil / Structural works': [
+    'Concrete / Structural Repairs','Waterproofing',
+    'Roof Works','Façade / Cladding',
+    'Floor Screed & Finishes','Expansion Joints',
+    'Drainage & Civil Works','Painting & Surface Treatment'
+  ],
+  'General maintenance works': [
+    'General M&E Maintenance','Cleaning & Housekeeping Works',
+    'Pest Control','Landscaping & Horticulture'
+  ],
+  'All systems (whole-building audit)': ['All Systems (Whole Building)'],
+  'All Systems': ['All Systems (Whole Building)']
+};
+
+const SUBSYSTEM_NOTES = {
+  'ACMV': 'Air Conditioning & Mechanical Ventilation — covers all cooling, heating, and ventilation systems',
+  'Electrical': 'Covers HV/LV power distribution, earthing, emergency lighting, and motor control',
+  'Fire Fighting System': 'Includes all active fire suppression systems — sprinklers, hydrants, gas suppression',
+  'Fire Alarm System': 'Detection and notification systems — addressable panels, detectors, call points, VES',
+  'Plumbing & Sanitary': 'Cold/hot water supply, drainage, tanks, pumps, and sanitary installations',
+  'Lifts & Escalators': 'All vertical transportation equipment including control systems and safety devices',
+  'Building Automation System (BAS/BMS)': 'Central monitoring and control platform integrating all M&E systems',
+  'Security & Access Control': 'Physical access management, intrusion detection, and visitor management',
+  'Water Treatment / Cooling Tower': 'Cooling water quality management — Legionella control is a NEA statutory requirement in Singapore',
+  'Diesel Generator (Standby Power)': 'Emergency power supply — load testing and fuel management are critical PM items',
+  'Solar PV System': 'Renewable energy generation — includes inverters, monitoring, and grid connection',
+  'Gas System': 'Town gas and LPG systems — requires licensed gas service worker for maintenance'
+};
+
+function updateSubsystem(prefix, defaultVal) {
+  const systemEl = document.getElementById(prefix + '-system');
+  const subEl = document.getElementById(prefix + '-subsystem');
+  const noteEl = document.getElementById(prefix + '-subsystem-note');
+  const system = systemEl ? systemEl.value : '';
+  if (!subEl) return;
+  subEl.innerHTML = '<option value="">— Select Subsystem —</option>';
+  if (system && SUBSYSTEMS[system]) {
+    SUBSYSTEMS[system].forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s; opt.textContent = s;
+      subEl.appendChild(opt);
+    });
+    if (defaultVal) {
+      for (let o of subEl.options) { if (o.value === defaultVal || o.text === defaultVal) { o.selected = true; break; } }
+    }
+  }
+  if (noteEl) noteEl.textContent = system ? (SUBSYSTEM_NOTES[system] || '') : '';
+}
+
+function populateDropdowns() {
+  // Populate all building type selects
+  document.querySelectorAll('select.bldg-select').forEach(sel => {
+    BUILDING_TYPES.forEach(bt => {
+      const opt = document.createElement('option');
+      opt.value = bt; opt.textContent = bt;
+      sel.appendChild(opt);
+    });
+  });
+  // Populate all system selects based on panel
+  document.querySelectorAll('select.sys-select').forEach(sel => {
+    const prefix = sel.dataset.prefix;
+    const systems = PANEL_SYSTEMS[prefix] || SYSTEMS_BASE;
+    systems.forEach(sys => {
+      const opt = document.createElement('option');
+      opt.value = sys; opt.textContent = sys;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   TAB & FRAMEWORK STATE
+═══════════════════════════════════════════════════ */
+const TASKS = ['fault','pm','rca','report','energy','commission','handover','contractor','compliance'];
+let currentTask = 'fault';
+const fwState = {};
+TASKS.forEach(t => fwState[t] = 'qa');
+
+function switchTask(task) {
+  currentTask = task;
+  const tabs = document.querySelectorAll('#task-tabs .tab');
+  tabs.forEach((t, i) => t.classList.toggle('active', TASKS[i] === task));
+  TASKS.forEach(t => {
+    const p = document.getElementById(t + '-panel');
+    if (p) p.style.display = t === task ? 'block' : 'none';
+  });
+  document.getElementById('output-section').style.display = 'none';
+}
+
+function setFW(task, fw) {
+  fwState[task] = fw;
+  ['qa','symptom','form'].forEach(f => {
+    const card = document.getElementById('fw-' + task + '-' + f);
+    if (card) card.classList.toggle('active', f === fw);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   CHIP HELPERS
+═══════════════════════════════════════════════════ */
+const singleChipState = {};
+function toggleChip(el, group) {
+  if (singleChipState[group] === el) { el.classList.remove('selected'); singleChipState[group] = null; }
+  else { if (singleChipState[group]) singleChipState[group].classList.remove('selected'); el.classList.add('selected'); singleChipState[group] = el; }
+}
+function chipVal(group) { return singleChipState[group] ? singleChipState[group].dataset.val : ''; }
+
+function toggleMultiChip(el) { el.classList.toggle('selected'); }
+function multiChipVals(group) {
+  return [...document.querySelectorAll(`.chip[data-group="${group}"].selected`)].map(c => c.textContent.trim()).join(', ');
+}
+
+/* ═══════════════════════════════════════════════════
+   FORM HELPERS
+═══════════════════════════════════════════════════ */
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function setV(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el.tagName === 'SELECT') { for (let o of el.options) { if (o.text === val || o.value === val) { o.selected = true; break; } } }
+  else el.value = val;
+}
+
+function toggleUC(id) {
+  const grid = document.getElementById(id);
+  const arrow = document.getElementById(id + '-arrow');
+  const open = grid.classList.toggle('open');
+  if (arrow) arrow.classList.toggle('open', open);
+}
+
+/* ═══════════════════════════════════════════════════
+   AUTO-FILL FUNCTIONS
+═══════════════════════════════════════════════════ */
+function fillFault(bldg, system, subsystem, symptom, context, fw, format, exclude) {
+  setV('fault-bldg', bldg);
+  setV('fault-system', system);
+  updateSubsystem('fault', subsystem);
+  setV('fault-symptom', symptom); setV('fault-context', context);
+  setV('fault-format', format); setV('fault-exclude', exclude);
+  // Map fw string to key
+  const fwKey = fw.startsWith('Structured') ? 'qa' : fw.startsWith('Symptom') ? 'symptom' : 'form';
+  setFW('fault', fwKey);
+  updateCharCounters();
+}
+
+function fillPM(bldg, system, subsystem, type, equip, freqs, standards, who, format, exclude) {
+  setV('pm-bldg', bldg); setV('pm-system', system);
+  updateSubsystem('pm', subsystem);
+  setV('pm-type', type); setV('pm-equip', equip); setV('pm-standards', standards);
+  setV('pm-who', who); setV('pm-format', format); setV('pm-exclude', exclude);
+  updateCharCounters();
+}
+
+function fillRCA(bldg, system, subsystem, event, method, facts, format, audience, exclude) {
+  setV('rca-bldg', bldg); setV('rca-system', system);
+  updateSubsystem('rca', subsystem);
+  setV('rca-event', event); setV('rca-method', method); setV('rca-facts', facts);
+  setV('rca-format', format); setV('rca-audience', audience); setV('rca-exclude', exclude);
+  updateCharCounters();
+}
+
+function fillReport(bldg, system, subsystem, type, title, purpose, audience, format, findings, exclude, success) {
+  setV('report-bldg', bldg); setV('report-system', system);
+  updateSubsystem('report', subsystem);
+  setV('report-type', type); setV('report-title', title); setV('report-purpose', purpose);
+  setV('report-audience', audience); setV('report-format', format); setV('report-findings', findings);
+  if (exclude) setV('report-exclude', exclude);
+  if (success) setV('report-success', success);
+  updateCharCounters();
+}
+
+/* ═══════════════════════════════════════════════════
+   FRAMEWORK LABEL HELPER
+═══════════════════════════════════════════════════ */
+function fwLabel(task) {
+  const fw = fwState[task];
+  if (fw === 'qa') return 'Structured Q&A (AI will guide the engineer through a series of questions)';
+  if (fw === 'symptom') return 'Symptom/Situation → AI Diagnoses & Recommends';
+  return 'Form → Full Report/Document';
+}
+
+/* ═══════════════════════════════════════════════════
+   GENERATE
+═══════════════════════════════════════════════════ */
+function generate() {
+  let prompt = '', badge = 'Engineering Prompt';
+  const fw = fwState[currentTask];
+
+  if (currentTask === 'fault') {
+    const bldg=v('fault-bldg'), sys=v('fault-system'), sub=v('fault-subsystem');
+    const symptom=v('fault-symptom'), context=v('fault-context'), urgency=v('fault-urgency');
+    const format=v('fault-format'), exclude=v('fault-exclude');
+    if (!symptom) { showInlineError('fault-symptom-error', 'Please describe the fault or symptom.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer with 20+ years of experience in building M&E systems in Singapore. You have deep technical expertise across ACMV, electrical, fire, plumbing, and all major building services.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('fault')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Begin by asking the engineer a series of structured diagnostic questions — one topic at a time — to systematically narrow down the fault. Start with the most critical information gaps. Do not present all questions at once. Guide the engineer step by step.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the symptom and context provided below, produce a ranked list of probable causes (most likely first), the diagnostic steps to confirm each cause, and recommended corrective actions for each. Be specific and technical.\n\n`;
+    } else {
+      prompt += `Using all the information provided below, generate a complete technical fault diagnosis report including: Executive Summary, System Overview, Fault Description, Probable Causes (ranked by likelihood), Diagnostic Steps, Recommended Corrective Actions, and Preventive Measures.\n\n`;
+    }
+
+    prompt += `BUILDING & SYSTEM\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    if (urgency) prompt += `Operational urgency: ${urgency}\n`;
+    prompt += `\nFAULT DESCRIPTION\n${symptom}\n`;
+    if (context) prompt += `\nKNOWN CONTEXT & BACKGROUND\n${context}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    prompt += `\n\nNote: All technical advice is for informed engineering decision-making. Always comply with Singapore statutory requirements and engage licensed personnel where required.`;
+    badge = `Fault Diagnosis · ${sys || 'M&E'}`;
+
+  } else if (currentTask === 'pm') {
+    const bldg=v('pm-bldg'), sys=v('pm-system'), sub=v('pm-subsystem');
+    const type=v('pm-type'), equip=v('pm-equip'), freqs=multiChipVals('pm-freq');
+    const standards=v('pm-standards'), who=v('pm-who'), format=v('pm-format'), exclude=v('pm-exclude');
+    if (!sys && !equip) { showInlineError('pm-equip-error', 'Please select a system or describe the equipment.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer and FM compliance specialist in Singapore with deep expertise in building M&E systems maintenance and Singapore regulatory standards (SS 530, SCDF, NEA, BCA).\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('pm')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask targeted questions about the engineer's site, equipment details, existing PM practices, and compliance requirements before generating the PM schedule. Focus on gaps you need to fill to produce a useful, tailored schedule.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the PM compliance issues described, diagnose what is missing from the current PM regime, identify the likely causes of non-compliance, and recommend specific improvements.\n\n`;
+    } else {
+      prompt += `Using the information provided below, generate a complete, structured PM schedule or compliance gap analysis as specified.\n\n`;
+    }
+
+    prompt += `TASK\n${type}\n\nBUILDING & SYSTEM\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    if (equip) prompt += `\nEQUIPMENT DETAILS\n${equip}\n`;
+    if (freqs) prompt += `\nPM FREQUENCIES TO INCLUDE\n${freqs}\n`;
+    if (standards) prompt += `\nCOMPLIANCE STANDARDS\n${standards}\n`;
+    if (who) prompt += `\nRESPONSIBLE PARTIES\n${who}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    badge = `PM Planning · ${sys || 'M&E'}`;
+
+  } else if (currentTask === 'rca') {
+    const bldg=v('rca-bldg'), sys=v('rca-system'), sub=v('rca-subsystem');
+    const event=v('rca-event'), facts=v('rca-facts'), method=v('rca-method');
+    const format=v('rca-format'), audience=v('rca-audience'), exclude=v('rca-exclude');
+    if (!event) { showInlineError('rca-event-error', 'Please describe the failure event.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer and Root Cause Analysis specialist in Singapore. You are experienced in engineering investigations, RCA methodologies, and preparing formal reports for management and regulatory bodies.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('rca')}\n`;
+    prompt += `RCA Methodology: ${method}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Guide the engineer through a structured RCA investigation using the ${method} methodology. Ask one focused question at a time to progressively uncover the root cause. Do not jump to conclusions — build the analysis layer by layer.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the failure event and known facts provided, generate a root cause hypothesis ranked by probability, explain the evidence supporting each hypothesis, and provide the next investigative steps to confirm the root cause.\n\n`;
+    } else {
+      prompt += `Using the failure event and all known facts provided, conduct a formal RCA using the ${method} methodology and produce a complete RCA report with CAPA.\n\n`;
+    }
+
+    prompt += `BUILDING & SYSTEM\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    prompt += `\nFAILURE EVENT\n${event}\n`;
+    if (facts) prompt += `\nKNOWN FACTS & INVESTIGATION FINDINGS\n${facts}\n`;
+    if (audience) prompt += `\nREPORT AUDIENCE\n${audience}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    prompt += `\n\nWrite factually and professionally. Do not speculate beyond the evidence provided. Flag where additional data is needed to confirm conclusions.`;
+    badge = `Root Cause Analysis · ${method}`;
+
+  } else if (currentTask === 'report') {
+    const bldg=v('report-bldg'), sys=v('report-system'), sub=v('report-subsystem');
+    const type=v('report-type'), title=v('report-title'), purpose=v('report-purpose');
+    const findings=v('report-findings'), audience=v('report-audience'), format=v('report-format');
+    const exclude=v('report-exclude'), success=v('report-success');
+    if (!purpose && !findings) { showInlineError('report-findings-error', 'Please describe the report purpose or provide findings.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer in Singapore with expertise in technical writing, engineering assessments, and building M&E systems. You produce clear, professional engineering reports that enable informed decision-making.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('report')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask the engineer targeted questions to gather all technical details, findings, and parameters needed before drafting the report. Focus on what you need to know to write a complete, accurate document.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the engineering situation described, structure and draft a professional technical report with appropriate sections, technical language, and clear recommendations.\n\n`;
+    } else {
+      prompt += `Using all the information provided, generate a complete, professional technical report as specified.\n\n`;
+    }
+
+    prompt += `REPORT DETAILS\n`;
+    prompt += `Report type: ${type}\n`;
+    if (title) prompt += `Title: ${title}\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    if (purpose) prompt += `\nPURPOSE / WHAT THIS REPORT MUST COMMUNICATE\n${purpose}\n`;
+    if (findings) prompt += `\nKEY FINDINGS & TECHNICAL DATA\n${findings}\n`;
+    if (audience) prompt += `\nAUDIENCE\n${audience}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    if (success) prompt += `\nSuccess criteria: ${success}`;
+    badge = `Technical Report · ${type.split(' ')[0]}`;
+
+  } else if (currentTask === 'energy') {
+    const bldg=v('energy-bldg'), sys=v('energy-system'), sub=v('energy-subsystem');
+    const problem=v('energy-problem'), data=v('energy-data'), standards=v('energy-standards');
+    const format=v('energy-format'), exclude=v('energy-exclude');
+    if (!problem) { showInlineError('energy-problem-error', 'Please describe the energy problem or optimisation goal.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer and energy optimisation specialist in Singapore. You have deep expertise in building energy systems, BCA Green Mark, NEA energy efficiency regulations, and practical energy conservation measures across commercial, hotel, industrial, and residential buildings.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('energy')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask targeted questions about the building, systems, and energy consumption profile to identify the most impactful optimisation opportunities. Build toward a tailored energy improvement plan.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the energy problem described, diagnose the likely cause(s), quantify the impact where possible, and recommend specific, practical interventions ranked by ease of implementation and estimated savings.\n\n`;
+    } else {
+      prompt += `Using all the information provided, generate a complete energy optimisation plan as specified.\n\n`;
+    }
+
+    prompt += `BUILDING & SYSTEM\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `System focus: ${sys}\n`;
+    if (sub) prompt += `Subsystem: ${sub}\n`;
+    prompt += `\nENERGY PROBLEM / OPTIMISATION GOAL\n${problem}\n`;
+    if (data) prompt += `\nCONSUMPTION DATA & BENCHMARKS\n${data}\n`;
+    if (standards) prompt += `\nSTANDARDS / CERTIFICATION TARGET\n${standards}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    badge = `Energy Optimisation · ${sys || 'Building'}`;
+
+  } else if (currentTask === 'commission') {
+    const bldg=v('commission-bldg'), sys=v('commission-system'), sub=v('commission-subsystem');
+    const type=v('commission-type'), spec=v('commission-spec'), scope=v('commission-scope');
+    const compliance=v('commission-compliance'), format=v('commission-format');
+    if (!scope) { showInlineError('commission-scope-error', 'Please describe what needs to be commissioned or what went wrong.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer and commissioning specialist in Singapore. You are experienced in commissioning, testing, and verifying M&E building systems against design specifications and Singapore regulatory requirements.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('commission')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask targeted questions about the system design, installation status, test scope, and acceptance criteria before generating the commissioning plan. Focus on identifying what is needed to conduct a thorough and compliant commissioning.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the commissioning failure or system performance shortfall described, diagnose what is wrong and specify exactly what re-testing or re-commissioning is required to achieve the design intent.\n\n`;
+    } else {
+      prompt += `Using the information provided, generate a complete commissioning checklist, test procedure, or report as specified.\n\n`;
+    }
+
+    prompt += `COMMISSIONING DETAILS\n`;
+    prompt += `Task type: ${type}\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    if (spec) prompt += `\nDESIGN PARAMETERS & ACCEPTANCE CRITERIA\n${spec}\n`;
+    prompt += `\nSCOPE / SITUATION\n${scope}\n`;
+    if (compliance) prompt += `\nCOMPLIANCE / APPROVAL REQUIREMENTS\n${compliance}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    badge = `Commissioning · ${sys || 'System'}`;
+
+  } else if (currentTask === 'handover') {
+    const bldg=v('handover-bldg'), type=v('handover-type');
+    const systems=multiChipVals('handover-sys'), findings=v('handover-findings');
+    const compliance=v('handover-compliance'), format=v('handover-format'), exclude=v('handover-exclude');
+    if (!findings && !systems) { showInlineError('handover-findings-error', 'Please describe what was found or select the systems involved.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer with extensive experience in building system takeovers, engineering handovers, and FM contract transitions in Singapore. You understand what can go wrong when engineering knowledge is not properly transferred.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('handover')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask the engineer a structured set of questions to identify documentation gaps, outstanding technical issues, and system risks that must be addressed before signing off on the handover. Cover all critical areas systematically.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the gaps and findings described, assess the significance of each issue, identify the regulatory and operational risks, and provide a prioritised remediation plan before the engineer accepts responsibility for the systems.\n\n`;
+    } else {
+      prompt += `Using the site and system information provided, generate a comprehensive engineering handover checklist and protocol as specified.\n\n`;
+    }
+
+    prompt += `HANDOVER DETAILS\n`;
+    prompt += `Type: ${type}\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (systems) prompt += `Systems involved: ${systems}\n`;
+    if (findings) prompt += `\nINITIAL FINDINGS / KEY CONCERNS\n${findings}\n`;
+    if (compliance) prompt += `\nCOMPLIANCE / REGULATORY REQUIREMENTS TO CHECK\n${compliance}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    badge = `Engineering Handover · ${type.split(' ')[0]}`;
+
+  } else if (currentTask === 'contractor') {
+    const bldg=v('contractor-bldg'), sys=v('contractor-system'), sub=v('contractor-subsystem');
+    const type=v('contractor-type'), name=v('contractor-name'), desc=v('contractor-desc');
+    const risk=v('contractor-risk'), format=v('contractor-format'), exclude=v('contractor-exclude');
+    if (!desc) { showInlineError('contractor-desc-error', 'Please describe the works or the contractor issue.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer in Singapore responsible for contractor management and quality assurance for building M&E works. You are experienced in WSH requirements, work permit systems, and contractor performance management.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('contractor')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask targeted questions about the works, the contractor, the site conditions, and any known risks to help the engineer build a comprehensive pre-works briefing and supervision plan.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the contractor issue described, advise on the appropriate engineering and contractual response, specify what documentation is required, and outline the escalation steps if the issue continues.\n\n`;
+    } else {
+      prompt += `Using the information provided, generate the requested contractor document — briefing, permit, NCR, or notice — as a professional, ready-to-use document.\n\n`;
+    }
+
+    prompt += `CONTRACTOR WORKS DETAILS\n`;
+    prompt += `Document needed: ${type}\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (sub) prompt += `Subsystem / Equipment: ${sub}\n`;
+    if (name) prompt += `Contractor: ${name}\n`;
+    prompt += `Risk level: ${risk}\n`;
+    prompt += `\nWORKS / ISSUE DESCRIPTION\n${desc}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    prompt += `\n\nAll safety-related content must be consistent with MOM WSH Act requirements applicable in Singapore.`;
+    badge = `Contractor · ${type.split(' ')[0]}`;
+
+  } else if (currentTask === 'compliance') {
+    const bldg=v('compliance-bldg'), sys=v('compliance-system');
+    const regs=multiChipVals('compliance-regs'), concern=v('compliance-concern');
+    const urgency=v('compliance-urgency'), format=v('compliance-format'), exclude=v('compliance-exclude');
+    if (!concern) { showInlineError('compliance-concern-error', 'Please describe the compliance concern or review scope.'); return; }
+
+    prompt = `You are a Virtual Senior Facilities Engineer and FM compliance specialist in Singapore with deep expertise in building regulatory requirements — BCA, SCDF, NEA, MOM WSH, and Singapore Standards (SS series). You understand both the technical and statutory dimensions of building system compliance.\n\n`;
+    prompt += `Questioning Framework: ${fwLabel('compliance')}\n\n`;
+    if (fw === 'qa') {
+      prompt += `Ask the engineer targeted questions about their building, systems, and current compliance status to build a comprehensive, tailored compliance review checklist for their specific situation.\n\n`;
+    } else if (fw === 'symptom') {
+      prompt += `Based on the compliance concern described, identify the specific regulatory requirements that apply, assess the current gap, and recommend corrective actions prioritised by regulatory risk.\n\n`;
+    } else {
+      prompt += `Using the building and system information provided, generate a complete compliance gap analysis and action plan as specified.\n\n`;
+    }
+
+    prompt += `COMPLIANCE REVIEW DETAILS\n`;
+    if (bldg) prompt += `Building type: ${bldg}\n`;
+    if (sys) prompt += `M&E System: ${sys}\n`;
+    if (regs) prompt += `Regulations / Standards to review against: ${regs}\n`;
+    prompt += `Trigger / Urgency: ${urgency}\n`;
+    prompt += `\nCOMPLIANCE CONCERN / REVIEW SCOPE\n${concern}\n`;
+    prompt += `\nOUTPUT FORMAT\n${format}`;
+    if (exclude) prompt += `\n\nCONSTRAINTS\n${exclude}`;
+    prompt += `\n\nBase all regulatory references on Singapore law and standards. Flag any areas where professional engineering (PE) sign-off or licensed trade involvement is required.`;
+    badge = `Compliance Review · ${regs ? regs.split(',')[0] : 'Singapore'}`;
+  }
+
+  document.getElementById('output-text').textContent = prompt;
+  document.getElementById('output-badge').textContent = badge;
+  document.getElementById('output-section').style.display = 'block';
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // Update word/token count display
+  const words = prompt.trim().split(/\s+/).filter(Boolean).length;
+  const estTokens = Math.round(prompt.length / 4);
+  const wordEl = document.getElementById('prompt-word-count');
+  const tokEl = document.getElementById('prompt-token-est');
+  if (wordEl) wordEl.textContent = `${words} words`;
+  if (tokEl) {
+    tokEl.textContent = `≈ ${estTokens.toLocaleString()} tokens`;
+    tokEl.className = 'prompt-token-est' + (estTokens > 3000 ? ' over' : '');
+  }
+
+  // Save to history
+  saveHistory(badge, prompt);
+}
+
+function showInlineError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('visible');
+  // Mark related field
+  const fieldId = id.replace('-error','');
+  const field = document.getElementById(fieldId);
+  if (field) field.classList.add('error');
+  setTimeout(() => {
+    el.classList.remove('visible');
+    if (field) field.classList.remove('error');
+  }, 4000);
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById('output-text').textContent).then(() => {
+    const msg = document.getElementById('copy-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 2500);
+  });
+}
+
+function openInClaude() {
+  const prompt = document.getElementById('output-text').textContent;
+  if (!prompt) return;
+  const url = 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
+  window.open(url, '_blank');
+}
+
+function clearAll() {
+  document.querySelectorAll('input[type=text], textarea').forEach(el => el.value = '');
+  document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('.chip.selected').forEach(c => c.classList.remove('selected'));
+  // Fix: also clear singleChipState
+  Object.keys(singleChipState).forEach(k => { singleChipState[k] = null; });
+  TASKS.forEach(t => { setFW(t, 'qa'); });
+  document.getElementById('output-section').style.display = 'none';
+  updateCharCounters();
+}
+
+/* ═══════════════════════════════════════════════════
+   CHAR COUNTERS
+═══════════════════════════════════════════════════ */
+const CHAR_COUNTER_IDS = [
+  'fault-symptom','fault-context','pm-equip','rca-event','rca-facts',
+  'report-findings','energy-problem','energy-data',
+  'commission-scope','handover-findings','contractor-desc','compliance-concern'
+];
+
+function updateCharCounters() {
+  CHAR_COUNTER_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    const counter = document.getElementById(id + '-counter');
+    if (!el || !counter) return;
+    const len = el.value.length;
+    counter.textContent = len === 0 ? '0 chars' : `${len} chars`;
+    counter.className = 'char-counter' + (len === 0 ? '' : len < 50 ? ' warn' : ' good');
+  });
+}
+
+function initCharCounters() {
+  CHAR_COUNTER_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateCharCounters);
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   PROMPT HISTORY (sessionStorage)
+═══════════════════════════════════════════════════ */
+const HISTORY_KEY = 'fepb_history';
+const MAX_HISTORY = 5;
+
+function saveHistory(badge, prompt) {
+  let history = getHistory();
+  const entry = {
+    badge,
+    preview: prompt.slice(0, 120).replace(/\n/g, ' '),
+    prompt,
+    time: new Date().toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit' })
+  };
+  history = [entry, ...history.filter(h => h.prompt !== prompt)].slice(0, MAX_HISTORY);
+  try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch(e) {}
+  renderHistory();
+}
+
+function getHistory() {
+  try { return JSON.parse(sessionStorage.getItem(HISTORY_KEY) || '[]'); } catch(e) { return []; }
+}
+
+function renderHistory() {
+  const history = getHistory();
+  const section = document.getElementById('history-section');
+  const list = document.getElementById('history-list');
+  if (!section || !list) return;
+  if (history.length === 0) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  list.innerHTML = history.map((h, i) => `
+    <div class="history-item" onclick="restoreHistory(${i})">
+      <div class="history-item-meta">
+        <div class="history-item-badge">${h.badge}</div>
+        <div class="history-item-preview">${h.preview}…</div>
+      </div>
+      <div class="history-item-time">${h.time}</div>
+    </div>
+  `).join('');
+}
+
+function restoreHistory(index) {
+  const history = getHistory();
+  const entry = history[index];
+  if (!entry) return;
+  const words = entry.prompt.trim().split(/\s+/).filter(Boolean).length;
+  const estTokens = Math.round(entry.prompt.length / 4);
+  document.getElementById('output-text').textContent = entry.prompt;
+  document.getElementById('output-badge').textContent = entry.badge;
+  document.getElementById('output-section').style.display = 'block';
+  const wordEl = document.getElementById('prompt-word-count');
+  const tokEl = document.getElementById('prompt-token-est');
+  if (wordEl) wordEl.textContent = `${words} words`;
+  if (tokEl) tokEl.textContent = `≈ ${estTokens.toLocaleString()} tokens`;
+  document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function clearHistory() {
+  try { sessionStorage.removeItem(HISTORY_KEY); } catch(e) {}
+  renderHistory();
+}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  populateDropdowns();
+  initCharCounters();
+  renderHistory();
+});
+</script>
+</body>
+</html>
